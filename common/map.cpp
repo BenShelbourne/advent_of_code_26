@@ -1,7 +1,7 @@
 #include "map.h"
 #include <fstream>
 
-Map::Map(const char* filename, const char delimeter) {
+Map<int>::Map(const char* filename, const char delimeter) {
     std::ifstream file(filename);
 
     if (file.is_open()) {
@@ -14,16 +14,33 @@ Map::Map(const char* filename, const char delimeter) {
     }
 }
 
-int Map::get(const int x, const int y) {
+Map<std::string>::Map(const char* filename, const char delimeter) {
+    std::ifstream file(filename);
+
+    if (file.is_open()) {
+        std::string line;
+        std::vector<std::string> row;
+        while(getline(file, line, delimeter)) {
+            row.push_back(line);
+        }
+        rows.push_back(row);
+    }
+}
+
+template<class T>
+T Map<T>::get(const int x, const int y) {
     return rows[y][x];
 }
 
-size_t Map::width() {
+template<class T>
+size_t Map<T>::width() {
     return rows[0].size();
 }
 
-size_t Map::length() {
+template<class T>
+size_t Map<T>::length() {
     return rows.size();
 }
 
-Map::~Map() {}
+template<class T>
+Map<T>::~Map() {}

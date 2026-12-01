@@ -1,12 +1,13 @@
 #include <iostream>
 
+template<class T>
 class Map {
-    std::vector<std::vector<int>> rows;
+    std::vector<std::vector<T>> rows;
 
 public:
     Map(const char* filename, const char delimeter);
 
-    int get(const int x, const int y);
+    T get(const int x, const int y);
     size_t width();
     size_t length();
 
