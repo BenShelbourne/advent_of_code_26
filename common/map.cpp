@@ -1,7 +1,7 @@
 #include "map.h"
 #include <fstream>
 
-Map<int>::Map(const char* filename, const char delimeter) {
+Map<int>::Map(const char* filename, char delimeter) {
     std::ifstream file(filename);
 
     if (file.is_open()) {
@@ -14,7 +14,7 @@ Map<int>::Map(const char* filename, const char delimeter) {
     }
 }
 
-Map<std::string>::Map(const char* filename, const char delimeter) {
+Map<std::string>::Map(const char* filename, char delimeter) {
     std::ifstream file(filename);
 
     if (file.is_open()) {
