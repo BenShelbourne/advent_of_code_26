@@ -30,7 +30,12 @@ int main(int argc, char** argv) {
     countMap.pop_back();
     std::pair<size_t, int> third = countMap.back();
 
-    std::cout << "Result: " << (largest.second * second.second * third.second) << "\n";
+    std::pair<size_t, int> smallest = countMap.at(0);
+    std::pair<size_t, int> secondSmallest = countMap.at(1);
+    std::pair<size_t, int> thirdSmallest = countMap.at(2);
+
+    std::cout << "Part 1: " << (largest.second * second.second * third.second) << "\n";
+    std::cout << "Part 2: " << (smallest.second * secondSmallest.second * thirdSmallest.second) << "\n";
 
     return 0;
 }
