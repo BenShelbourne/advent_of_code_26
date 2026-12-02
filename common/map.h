@@ -11,5 +11,20 @@ public:
     size_t width();
     size_t length();
 
-    virtual ~Map();
+    virtual ~Map() = default;
 };
+
+template<class T>
+T Map<T>::get(const int x, const int y) {
+    return rows[y][x];
+}
+
+template<class T>
+size_t Map<T>::width() {
+    return rows[0].size();
+}
+
+template<class T>
+size_t Map<T>::length() {
+    return rows.size();
+}

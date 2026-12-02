@@ -26,21 +26,3 @@ Map<std::string>::Map(const char* filename, char delimeter) {
         rows.push_back(row);
     }
 }
-
-template<class T>
-T Map<T>::get(const int x, const int y) {
-    return rows[y][x];
-}
-
-template<class T>
-size_t Map<T>::width() {
-    return rows[0].size();
-}
-
-template<class T>
-size_t Map<T>::length() {
-    return rows.size();
-}
-
-template<class T>
-Map<T>::~Map() {}
