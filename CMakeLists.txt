@@ -8,10 +8,6 @@ target_compile_features(day1 PRIVATE cxx_std_11)
 # utils.cpp is included by main.cpp and currently omits these headers.
 target_precompile_headers(day1 PRIVATE <cstdint> <iterator> <vector>)
 
-# add_executable(day2 2/main.cpp)
-# target_compile_features(day2 PRIVATE cxx_std_11)
-# target_precompile_headers(day2 PRIVATE <cstdint> <iterator> <vector>)
-
 # Keep resources beside the executable for its relative file paths.
 add_custom_command(TARGET day1 POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
@@ -19,3 +15,7 @@ add_custom_command(TARGET day1 POST_BUILD
         "$<TARGET_FILE_DIR:day1>/resources"
     VERBATIM
 )
+
+add_executable(day2 2/main.cpp)
+target_compile_features(day2 PRIVATE cxx_std_11)
+target_precompile_headers(day2 PRIVATE <cstdint> <iterator> <vector>)

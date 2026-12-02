@@ -22,6 +22,28 @@ std::vector<int> readFileToNumberVector(const char* filename) {
     return content;
 }
 
+std::vector<char> readFileToCharVector(const char* filename) {
+    std::ifstream file(filename);
+    std::vector<char> content;
+
+    if (file.is_open()) {
+        std::string line;
+
+        while(getline(file, line)) {
+            for(size_t i = 0; i < line.size(); i++) {
+                content.push_back(line[i]);
+            }
+        }
+        
+
+        file.close();
+    } else {
+        std::cout << "Unable to open file\n";
+    }
+
+    return content;
+}
+
 // assumes vector has been sorted 
 size_t findFinalIndex(std::vector<int> vec, int target, size_t start) {
     for (size_t i = start; i < vec.size(); i++) {
