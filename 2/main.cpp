@@ -3,7 +3,8 @@
 
 int main(int argc, char** argv) {
     std::vector<char> program = readFileToCharVector("resources/actual.txt");
-    int result = 0;
+    int part1 = 0;
+    int part2 = 0;
 
     Node<char> red = Node<char>('r');
     Node<char> orange = Node<char>('o');
@@ -20,11 +21,27 @@ int main(int argc, char** argv) {
     waypoints.addNode(violet);
 
     for (size_t i = 0; i < program.size(); i++) {
-        result += waypoints.distanceToNode(program[i]);
+        part1 += waypoints.distanceToNode(program[i]);
     }
 
     // rewrite program
+    std::vector<char> rewritten = std::vector<char>();
+    std::vector<char> searchOrder {'r', 'v', 'b', 'g', 'y', 'o'};
+    for (size_t i = 0; i < searchOrder.size(); i++) {
+        for (size_t j = 0; j < program.size(); j++) {
+            if (program[j] == searchOrder[i]) {
+                rewritten.push_back(program[j]);
+            }
+        }
+    }
+    //reset waypoints
+    waypoints.reset();
 
-    std::cout << "Part1: " << result << "\n";
+    for (size_t i = 0; i < rewritten.size(); i++) {
+        part2 += waypoints.distanceToNode(rewritten[i]);
+    }
+
+    std::cout << "Part1: " << part1 << "\n";
+    std::cout << "Part2: " << part2 << "\n";
     return 0; 
 }

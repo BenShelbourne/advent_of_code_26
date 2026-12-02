@@ -20,7 +20,7 @@ public:
     CircularLinkedList<T>(Node<T> h) : head(h), curr(&head) {};
     void addNode(Node<T>& newNode);
     int distanceToNode(T target);
-    size_t size();
+    void reset() { curr = &head; };
     ~CircularLinkedList() = default;
 
 };
