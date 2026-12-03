@@ -19,3 +19,7 @@ add_custom_command(TARGET day1 POST_BUILD
 add_executable(day2 2/main.cpp)
 target_compile_features(day2 PRIVATE cxx_std_11)
 target_precompile_headers(day2 PRIVATE <cstdint> <iterator> <vector>)
+
+add_executable(day3 3/main.cpp common/map.cpp)
+target_compile_features(day3 PRIVATE cxx_std_11)
+target_precompile_headers(day3 PRIVATE <cstdint> <iterator> <vector>)

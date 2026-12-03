@@ -28,3 +28,12 @@ template<class T>
 size_t Map<T>::length() {
     return rows.size();
 }
+
+template<>
+Map<char>::Map(const char* filename, char delimeter);
+
+template<>
+Map<int>::Map(const char* filename, char delimeter);
+
+template<>
+Map<std::string>::Map(const char* filename, char delimeter);
