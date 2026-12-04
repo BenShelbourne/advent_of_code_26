@@ -22,21 +22,8 @@ bool compareInstructions(std::vector<char> pattern, const std::vector<char>& ins
     return true;
 }
 
-void trimInstructions(std::vector<char>* instructions) {
-    // find first non-?
-    int firstIdx = 0;
-    for(int i = 0; i < instructions->size(); i++) {
-        if(instructions->at(i) != '?') {
-            firstIdx = i;
-            break;
-        }
-    }
-    instructions->erase(instructions->begin(), instructions->begin()+firstIdx);
-}
-
 // returns the fewest possible instructions that repeat 
 int findRepeatInstructions(std::vector<char>& instructions) {
-    // trimInstructions(&instructions);
     if(instructions.size() == 1){
         return 1;
     }
