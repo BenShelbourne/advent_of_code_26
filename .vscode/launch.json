@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug day 4",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/day4",
+            "args": [],
+            "cwd": "${workspaceFolder}/4",
+            "preLaunchTask": "Build day 4 (Debug)"
+        }
+    ]
+}

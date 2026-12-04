@@ -53,3 +53,27 @@ size_t findFinalIndex(std::vector<int> vec, int target, size_t start) {
     }
     return vec.size() - 1;
 }
+
+std::vector<std::vector<char>> readFileToCharVectorLines(const char* filename) {
+    std::ifstream file(filename);
+    std::vector<std::vector<char>> content;
+
+    if (file.is_open()) {
+        std::string line;
+
+        while(getline(file, line)) {
+            std::vector<char> row;
+            for(size_t i = 0; i < line.size(); i++) {
+                row.push_back(line[i]);
+            }
+            content.push_back(row);
+        }
+        
+
+        file.close();
+    } else {
+        std::cout << "Unable to open file\n";
+    }
+
+    return content;
+}

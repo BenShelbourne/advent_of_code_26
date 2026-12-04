@@ -23,3 +23,7 @@ target_precompile_headers(day2 PRIVATE <cstdint> <iterator> <vector>)
 add_executable(day3 3/main.cpp common/map.cpp)
 target_compile_features(day3 PRIVATE cxx_std_11)
 target_precompile_headers(day3 PRIVATE <cstdint> <iterator> <vector>)
+
+add_executable(day4 4/main.cpp)
+target_compile_features(day4 PRIVATE cxx_std_11)
+target_precompile_headers(day4 PRIVATE <cstdint> <iterator> <vector>)
