@@ -59,15 +59,19 @@ int findRepeatInstructions(std::vector<char>& instructions) {
 
 int main(int argc, char** argv) {
     InstructionSet instructions = readFileToCharVectorLines("resources/actual.txt");
+    std::vector<char> p2Instructions = readFileToCharVector("resources/actual.txt");
     int part1 = 0;
+    int part2 = 0;
 
 
     for (int i = 0; i < instructions.size(); i++) {
         part1 += findRepeatInstructions(instructions[i]);
-        // std::cout << instructions[i][0];
     }
 
+    part2 += findRepeatInstructions(p2Instructions);
+
     std::cout << "Part 1: " << part1 << "\n";
+    std::cout << "Part 2: " << part2 << "\n";
 
     return 0;
 }
