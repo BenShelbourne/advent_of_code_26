@@ -77,3 +77,15 @@ std::vector<std::vector<char>> readFileToCharVectorLines(const char* filename) {
 
     return content;
 }
+
+std::vector<std::string> readFileToStringVector(const char* filename) {
+    std::ifstream file(filename);
+    std::vector<std::string> content;
+    if (file.is_open()) {
+        std::string line;
+        while(getline(file, line, ' ')) {
+            content.push_back(line);
+        }
+    }
+    return content;
+}
