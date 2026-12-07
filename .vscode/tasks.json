@@ -6,9 +6,12 @@
             "type": "process",
             "command": "cmake",
             "args": [
-                "-S", "${workspaceFolder}",
-                "-B", "${workspaceFolder}/build/debug",
-                "-G", "Unix Makefiles",
+                "-S",
+                "${workspaceFolder}",
+                "-B",
+                "${workspaceFolder}/build/debug",
+                "-G",
+                "Unix Makefiles",
                 "-DCMAKE_BUILD_TYPE=Debug"
             ],
             "problemMatcher": []
@@ -18,8 +21,10 @@
             "type": "process",
             "command": "cmake",
             "args": [
-                "--build", "${workspaceFolder}/build/debug",
-                "--target", "day4"
+                "--build",
+                "${workspaceFolder}/build/debug",
+                "--target",
+                "day4"
             ],
             "dependsOn": "Configure Debug",
             "problemMatcher": "$gcc",
@@ -30,8 +35,24 @@
             "type": "process",
             "command": "cmake",
             "args": [
-                "--build", "${workspaceFolder}/build/debug",
-                "--target", "day5"
+                "--build",
+                "${workspaceFolder}/build/debug",
+                "--target",
+                "day5"
+            ],
+            "dependsOn": "Configure Debug",
+            "problemMatcher": "$gcc",
+            "group": "build"
+        },
+        {
+            "label": "Build day 6 (Debug)",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build/debug",
+                "--target",
+                "day6"
             ],
             "dependsOn": "Configure Debug",
             "problemMatcher": "$gcc",
