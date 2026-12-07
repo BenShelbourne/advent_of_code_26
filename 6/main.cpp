@@ -96,5 +96,20 @@ int main(int argc, char** argv) {
         }
     }
 
+    std::vector<std::map<std::string, int>> corners {c1, c2, c3, c4};
+
+    for(auto corner : corners) {
+        int distanceTo1 = 77 - corner.at("1");
+        int distanceTo2 = 88 - corner.at("2");
+        int distanceTo3 = 91 - corner.at("3");
+
+        if (distanceTo1 == distanceTo2 && distanceTo1 == distanceTo3) {
+            int distanceTo2026 = corner.at("2026");
+            double x = (distanceTo1 + distanceTo2026 + 9) / 2;
+            double y = (distanceTo1 + distanceTo2026 - 9) / 2;
+            std::cout << "Part2: (" << x << "," << y << ")\n";
+        }
+    }
+
     return 0;
 }
