@@ -27,6 +27,15 @@
             "args": [],
             "cwd": "${workspaceFolder}/6",
             "preLaunchTask": "Build day 6 (Debug)"
+        },
+        {
+            "name": "Debug day 7",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug/day7",
+            "args": [],
+            "cwd": "${workspaceFolder}/7",
+            "preLaunchTask": "Build day 7 (Debug)"
         }
     ]
 }
