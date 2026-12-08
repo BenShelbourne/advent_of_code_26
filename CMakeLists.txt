@@ -39,3 +39,7 @@ target_precompile_headers(day6 PRIVATE <cstdint> <iterator> <vector>)
 add_executable(day7 7/main.cpp)
 target_compile_features(day7 PRIVATE cxx_std_11)
 target_precompile_headers(day7 PRIVATE <cstdint> <iterator> <vector>)
+
+add_executable(day8 8/main.cpp)
+target_compile_features(day8 PRIVATE cxx_std_11)
+target_precompile_headers(day8 PRIVATE <cstdint> <iterator> <vector>)
