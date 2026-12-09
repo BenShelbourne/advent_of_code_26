@@ -8,12 +8,23 @@ std::regex SEED{R"(Seed: ([a-zA-Z]+))"};
 std::regex START(R"(Password start: ([0-9]+))");
 std::regex LENGTH(R"(Password length: ([0-9]+))");
 
+size_t getI(uint64_t target, const std::vector<std::pair<uint64_t, uint64_t>>& steps) {
+    size_t idx;
+    for(size_t i = 0; i < steps.size(); ++i) {
+        if (steps.at(i).first > target) {
+            idx = i - 1;
+            break;
+        }
+    }
+    return idx;
+}
+
 int main(int argc, char** argv) {
     std::ifstream file("resources/actual.txt");
 
     std::string seed;
-    uint32_t start;
-    uint32_t length;
+    uint64_t start;
+    uint64_t length;
 
     if (file.is_open()) {
         std::string line;
@@ -22,28 +33,36 @@ int main(int argc, char** argv) {
             if (std::regex_search(line, matches, SEED)) {
                 seed = matches[1];
             } else if (std::regex_search(line, matches, START)) {
-                std::string s = matches[1];
-                start = std::atoi(s.c_str());
+                start = std::stoull(matches[1].str());
             } else if (std::regex_search(line, matches, LENGTH)) {
-                std::string l = matches[1];
-                length = std::atoi(l.c_str());
+                length = std::stoull(matches[1].str());
             }
         }
     }
 
-    uint32_t finish = start + length;
     size_t i = 0;
-    while(seed.size() < finish) {
-        std::string append = seed.substr(i, i + 1);
-        for (int j = append.size() - 1; j >= 0; --j) {
-            seed.push_back(append[j]);
-        }
+
+    uint64_t blockStart = seed.size();
+    uint64_t blockLength = 1;
+    std::vector<std::pair<uint64_t, uint64_t>> steps{ {blockStart, blockLength} };
+    while(blockStart < start) {
+        ++blockLength;
         ++i;
+        blockStart = seed.size() + (i * (i + 1))/2;
+        steps.push_back( {blockStart, blockLength} );
     }
 
-    std::string p = seed.substr(start - 1, length);
+    // p = 2i - offset = 2i - (target - blockStart)
 
-    std::cout << "Part1: " << p << "\n";
+    for (uint64_t p = start - 1; p < (start - 1 + length); ++p) {
+        size_t i = getI(p, steps);
+        uint64_t p1 = (2*i) - (p - steps.at(i).first);
+        while(p1 >= seed.size()) {
+            i = getI(p1, steps);
+            p1 = (2*i) - (p1 - steps.at(i).first);
+        }
+        std::cout << seed[p1];
+    }
 
     return 0;
 }
