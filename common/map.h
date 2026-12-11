@@ -14,6 +14,10 @@ public:
     size_t length();
     std::vector<std::vector<T>> getRows() {return rows;} ;
 
+    bool operator==(const Map<T>& other) const {
+        return rows == other.rows;
+    }
+
     virtual ~Map() = default;
 };
 
